@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Konversi Suhu</title>
+</head>
+
+<body>
+	<div>
+		<h1>Konversi suhu</h1>
+
+		<p>C = 30</p>
+
+		<p id="cel">Celcius:</p>
+		<p>Reamur:</p>
+		<p class="fah">Fahrenheit:</p>
+		<p>Kelvin:</p>
+	</div>
+	<script type="text/javascript">
+		const cel = 30;
+		const rea = (4/5) * cel;
+		const fah = (9/5 * cel) + 32;
+		const kel = cel + (27315 / 100);
+
+		document.getElementById("cel").textContent += ` ${cel}`;
+		document.getElementsByTagName("p")[2].textContent += ` ${rea}`;
+		document.querySelector(".fah").textContent += ` ${fah}`;
+		document.querySelectorAll("p")[4].textContent += ` ${kel}`;
+	</script>
+</body>
+
+</html>
