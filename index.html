@@ -1,34 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Konversi Suhu</title>
+    <style>
+      body {
+        font-family:
+          "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+      }
 
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Konversi Suhu</title>
-</head>
+      p {
+        margin: 0;
+      }
 
-<body>
-	<div>
-		<h1>Konversi suhu</h1>
+      body > div > p:nth-child(2) {
+        margin-bottom: 12px;
+      }
 
-		<p>C = 30</p>
+      div > div {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+    </style>
+  </head>
 
-		<p id="cel">Celcius:</p>
-		<p>Reamur:</p>
-		<p class="fah">Fahrenheit:</p>
-		<p>Kelvin:</p>
-	</div>
-	<script type="text/javascript">
-		const cel = 30;
-		const rea = (4/5) * cel;
-		const fah = (9/5 * cel) + 32;
-		const kel = cel + (27315 / 100);
+  <body>
+    <div>
+      <h1>Konversi suhu</h1>
 
-		document.getElementById("cel").textContent += ` ${cel}`;
-		document.getElementsByTagName("p")[2].textContent += ` ${rea}`;
-		document.querySelector(".fah").textContent += ` ${fah}`;
-		document.querySelectorAll("p")[4].textContent += ` ${kel}`;
-	</script>
-</body>
+      <p>C = 30</p>
 
+      <div>
+        <p id="cel">Celcius:</p>
+        <p>Reamur:</p>
+        <p class="fah">Fahrenheit:</p>
+        <p>Kelvin:</p>
+      </div>
+    </div>
+    <script type="text/javascript">
+      const cel = 30;
+      const rea = (4 / 5) * cel;
+      const fah = (9 / 5) * cel + 32;
+      const kel = cel + 27315 / 100;
+
+      document.getElementById("cel").textContent += ` ${cel}`;
+      document.getElementsByTagName("p")[2].textContent += ` ${rea}`;
+      document.querySelector(".fah").textContent += ` ${fah}`;
+      document.querySelectorAll("p")[4].textContent += ` ${kel}`;
+    </script>
+  </body>
 </html>
