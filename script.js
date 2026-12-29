@@ -1,31 +1,41 @@
 const form = document.getElementById("input-celcius");
+const arrData = [];
 
 form.addEventListener("submit", function (event) {
   event.preventDefault();
-  const value = event.target.celcius.value;
 
-  const rea = (4 / 5) * value;
-  const fah = (9 / 5) * value + 32;
-  const kel = value + 27315 / 100;
+  //   const data = Object.fromEntries(from.fromEntries())
 
-  const celValue = document.createElement("p");
-  const reaValue = document.createElement("p");
-  const fahValue = document.createElement("p");
-  const kelValue = document.createElement("p");
+  const value = Number(event.target.celcius.value);
 
-  const container = document.getElementById("container");
-  console.log(container);
-  const historyContainer = document.createElement("div");
+  if (Number.isNaN(value)) {
+    window.alert("Please enter number only!");
+  } else {
+    console.log(value);
+    const rea = (4 / 5) * value;
+    const fah = (9 / 5) * value + 32;
+    const kel = value + 27315 / 100;
 
-  container.prepend(historyContainer);
+    const celValue = document.createElement("p");
+    const reaValue = document.createElement("p");
+    const fahValue = document.createElement("p");
+    const kelValue = document.createElement("p");
 
-  celValue.textContent = `Celcius   : ${value}`;
-  reaValue.textContent = `Reamur    : ${rea}`;
-  fahValue.textContent = `Fahrenheit: ${fah}`;
-  kelValue.textContent = `Kelvin    : ${kel}`;
+    const container = document.getElementById("container");
+    const historyContainer = document.createElement("div");
 
-  historyContainer.append(celValue);
-  historyContainer.append(reaValue);
-  historyContainer.append(fahValue);
-  historyContainer.append(kelValue);
+    container.prepend(historyContainer);
+
+    kelValue.classList.add("margin");
+
+    celValue.textContent = `Celcius   : ${value}`;
+    reaValue.textContent = `Reamur    : ${rea}`;
+    fahValue.textContent = `Fahrenheit: ${fah}`;
+    kelValue.textContent = `Kelvin    : ${kel}`;
+
+    historyContainer.append(celValue);
+    historyContainer.append(reaValue);
+    historyContainer.append(fahValue);
+    historyContainer.append(kelValue);
+  }
 });
